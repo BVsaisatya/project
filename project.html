@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KL University Store</title>
+<style>
+body {font-family: Arial; margin: 0; background:#f4f4f4;}
+.container {display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:15px; padding:20px;}
+.product {background:#fff; padding:15px; border-radius:10px; box-shadow:0 0 5px #ccc; cursor:pointer; transition:.3s;}
+.product:hover {transform:scale(1.03);}
+.modal {display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); justify-content:center; align-items:center;}
+.modal-content {background:#fff; padding:20px; border-radius:10px; max-width:350px; text-align:center; position:relative;}
+.modal-content img {width:100%; border-radius:8px;}
+.close {position:absolute; top:10px; right:15px; font-size:22px; cursor:pointer; color:#555;}
+</style>
+</head>
+<body>
+
+<h2 style="text-align:center;margin-top:15px;">KL University Online Store</h2>
+<div class="container">
+  <div class="product" onclick="openModal('Hoodie','₹799','Comfortable cotton hoodie','This premium KL University hoodie is 100% cotton with logo.','https://images.unsplash.com/photo-1602810318383-34a5baf1d4f3?auto=format&fit=crop&w=400')">
+    <h3>Hoodie</h3><p>₹799</p><p>Comfortable cotton hoodie</p>
+  </div>
+  <div class="product" onclick="openModal('Mug','₹299','Ceramic coffee mug','A sturdy ceramic mug with KL University emblem.','https://images.unsplash.com/photo-1564758565197-15999a22b582?auto=format&fit=crop&w=400')">
+    <h3>Mug</h3><p>₹299</p><p>Ceramic coffee mug</p>
+  </div>
+  <div class="product" onclick="openModal('Backpack','₹999','Durable backpack','Spacious and stylish KL University backpack.','https://images.unsplash.com/photo-1616469829938-3f8f8f9f2d2a?auto=format&fit=crop&w=400')">
+    <h3>Backpack</h3><p>₹999</p><p>Durable backpack</p>
+  </div>
+</div>
+
+<div class="modal" id="popup">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <img id="pimg" src="">
+    <h3 id="pname"></h3>
+    <p id="pprice"></p>
+    <p id="pdesc"></p>
+  </div>
+</div>
+
+<script>
+function openModal(name,price,short,desc,img){
+  document.getElementById("popup").style.display="flex";
+  pname.innerText=name; pprice.innerText=price; pdesc.innerText=desc; pimg.src=img;
+}
+function closeModal(){document.getElementById("popup").style.display="none";}
+</script>
+
+</body>
+</html>
